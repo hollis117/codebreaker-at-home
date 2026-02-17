@@ -1,0 +1,712 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --bg-surface: #111;
+  --bg-elevated: #1a1a1a;
+  --border: #2a2a2a;
+  --border-bright: #3a3a3a;
+  --text: #c0c0c0;
+  --text-dim: #666;
+  --green: #00ff41;
+  --green-dim: #00cc33;
+  --green-glow: rgba(0, 255, 65, 0.25);
+  --yellow: #ffde03;
+  --yellow-dim: #ccb200;
+  --yellow-glow: rgba(255, 222, 3, 0.2);
+  --red: #ff3333;
+  --red-glow: rgba(255, 51, 51, 0.2);
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ========== Home Page ========== */
+.home-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--green);
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 20px var(--green-glow), 0 0 40px var(--green-glow);
+}
+
+.home-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+}
+
+.game-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.game-card {
+  display: block;
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  border-color: var(--green-dim);
+  box-shadow: 0 0 20px var(--green-glow), inset 0 0 20px rgba(0, 255, 65, 0.03);
+}
+
+.game-card h2 {
+  font-size: 1.5rem;
+  color: var(--green);
+  margin-bottom: 0.4rem;
+}
+
+.game-card p {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* ========== Codebreaker ========== */
+.cb-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cb-header {
+  text-align: center;
+}
+
+.cb-header h1 {
+  font-size: 2rem;
+  color: var(--green);
+  text-shadow: 0 0 20px var(--green-glow);
+}
+
+.cb-back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--green-dim);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cb-back:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* Instructions */
+.cb-instructions {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.cb-instructions strong {
+  color: var(--green);
+}
+
+.cb-kb-hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 0.4rem;
+}
+
+.cb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.legend-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 38px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Digit result colours */
+.digit-correct {
+  background: #003d00;
+  color: var(--green);
+  border: 2px solid var(--green);
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+.digit-misplaced {
+  background: #3d3500;
+  color: var(--yellow);
+  border: 2px solid var(--yellow-dim);
+  text-shadow: 0 0 8px var(--yellow-glow);
+}
+
+.digit-wrong {
+  background: #1a1a1a;
+  color: #555;
+  border: 2px solid #333;
+}
+
+/* Game area */
+.cb-game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Guess history */
+.cb-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cb-guess-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+
+.cb-guess-num {
+  font-weight: 700;
+  font-size: 1rem;
+  width: 2rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.cb-digits {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cb-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 52px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Digit reveal animation — staggered flip per cell */
+.cb-digit-reveal {
+  animation: digitReveal 0.4s ease both;
+}
+
+@keyframes digitReveal {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Current guess */
+.cb-current {
+  background: var(--bg-elevated);
+  border: 2px solid var(--green-dim);
+  box-shadow: 0 0 15px var(--green-glow);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cb-current-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--green);
+}
+
+/* Slots */
+.cb-slots {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cb-slot {
+  width: 60px;
+  height: 66px;
+  border-radius: 8px;
+  border: 3px solid var(--border-bright);
+  background: var(--bg-surface);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 1.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cb-slot-filled {
+  color: var(--green);
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+.cb-slot:hover {
+  border-color: var(--green-dim);
+}
+
+.cb-slot-selected {
+  border-color: var(--green);
+  box-shadow: 0 0 12px var(--green-glow);
+}
+
+/* Number pad */
+.cb-numpad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 340px;
+}
+
+.cb-num-btn {
+  width: 58px;
+  height: 54px;
+  border: 2px solid var(--border-bright);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--green);
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s, box-shadow 0.1s;
+}
+
+.cb-num-btn:hover,
+.cb-num-btn:focus-visible {
+  background: #002200;
+  border-color: var(--green-dim);
+  box-shadow: 0 0 10px var(--green-glow);
+}
+
+/* Action buttons */
+.cb-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.cb-btn {
+  padding: 0.7rem 1.5rem;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.cb-btn:hover:not(:disabled) {
+  box-shadow: 0 0 12px var(--green-glow);
+}
+
+.cb-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cb-btn-clear {
+  background: var(--bg-surface);
+  color: var(--text);
+  border-color: var(--border-bright);
+}
+
+.cb-btn-clear:hover:not(:disabled) {
+  border-color: var(--text-dim);
+}
+
+.cb-btn-submit {
+  background: #003d00;
+  color: var(--green);
+  border-color: var(--green-dim);
+}
+
+.cb-btn-submit:hover:not(:disabled) {
+  background: #005200;
+  border-color: var(--green);
+}
+
+.cb-btn-new {
+  background: #003d00;
+  color: var(--green);
+  border-color: var(--green-dim);
+  margin-top: 0.75rem;
+  padding: 0.85rem 2rem;
+  font-size: 1.2rem;
+}
+
+.cb-btn-new:hover {
+  background: #005200;
+  border-color: var(--green);
+  box-shadow: 0 0 15px var(--green-glow);
+}
+
+/* Win / Lose banners */
+.cb-banner {
+  text-align: center;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cb-banner h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.cb-banner p {
+  font-size: 1.1rem;
+}
+
+.cb-banner-won {
+  background: rgba(0, 255, 65, 0.06);
+  border: 2px solid var(--green-dim);
+  color: var(--green);
+  box-shadow: 0 0 25px var(--green-glow);
+}
+
+.cb-banner-won h2 {
+  text-shadow: 0 0 15px var(--green-glow);
+}
+
+.cb-banner-lost {
+  background: rgba(255, 51, 51, 0.06);
+  border: 2px solid #992222;
+  color: var(--red);
+  box-shadow: 0 0 25px var(--red-glow);
+}
+
+/* Banner reveal animation */
+.cb-banner-reveal {
+  animation: bannerReveal 0.5s ease both;
+}
+
+@keyframes bannerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cb-secret-reveal {
+  color: var(--green);
+  font-size: 1.8rem;
+  letter-spacing: 0.3rem;
+  text-shadow: 0 0 12px var(--green-glow);
+}
+
+/* ========== Difficulty Selector ========== */
+.cb-difficulty {
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.cb-difficulty h2 {
+  color: var(--green);
+  margin-bottom: 1.25rem;
+  text-shadow: 0 0 15px var(--green-glow);
+}
+
+.cb-diff-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cb-diff-btn {
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cb-diff-btn:hover,
+.cb-diff-btn:focus-visible {
+  border-color: var(--green-dim);
+  box-shadow: 0 0 15px var(--green-glow);
+}
+
+.cb-diff-name {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.cb-diff-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+/* Custom difficulty */
+.cb-custom-config {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.cb-custom-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.cb-custom-slider {
+  width: 140px;
+  accent-color: var(--green);
+}
+
+.cb-custom-value {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 1.2rem;
+  min-width: 1.5rem;
+}
+
+.cb-custom-info {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.cb-custom-start {
+  margin: 0 auto;
+}
+
+/* ========== Banner Actions ========== */
+.cb-banner-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.cb-btn-change-diff {
+  margin-top: 0.75rem;
+  padding: 0.85rem 2rem;
+  font-size: 1.2rem;
+}
+
+/* ========== User Header ========== */
+.home-user {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.home-user strong {
+  color: var(--green);
+}
+
+/* ========== Scoreboard Link ========== */
+.home-scores-link {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--green-dim);
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.home-scores-link:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* ========== Scoreboard Page ========== */
+.scores-loading {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 2rem;
+}
+
+.scores-empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 2rem;
+}
+
+.scores-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--green);
+  text-shadow: 0 0 10px var(--green-glow);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+}
+
+.scores-table-wrap {
+  overflow-x: auto;
+}
+
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.scores-table th {
+  color: var(--green-dim);
+  border-bottom: 2px solid var(--border);
+  padding: 0.5rem 0.4rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.scores-table td {
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.score-won {
+  color: var(--green);
+}
+
+.score-lost {
+  color: var(--red);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 480px) {
+  html {
+    font-size: 16px;
+  }
+
+  .cb-slot {
+    width: 50px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+
+  .cb-num-btn {
+    width: 50px;
+    height: 48px;
+    font-size: 1.15rem;
+  }
+
+  .cb-digit {
+    width: 40px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+
+  .cb-legend {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .cb-diff-options {
+    grid-template-columns: 1fr;
+  }
+
+  .scores-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cb-slots {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

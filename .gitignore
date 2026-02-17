@@ -1,0 +1,14 @@
+node_modules/
+dist/
+scores.json
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.claude/
+.env
+.env.*
+*.log
+npm-debug.log*
